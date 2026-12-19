@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-script: "Dancing Script", cursive;
+
+    --sky-top: #08040e;
+    --sky-mid: #2b1436;
+    --sky-low: #58284e;
+    --sky-glow: #f5b8d4;
+
+    --ink-pearl: #fff7fb;
+    --ink-blush: #f8dce8;
+    --ink-paper: #3b2434;
+    --ink-paper-muted: #76556b;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--sky-top);
+    color: var(--ink-pearl);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+.font-handwriting {
+  font-family: var(--font-script);
+}
+
+/* Tactile fine cotton paper texture for the opened letter */
+.letter-paper-surface {
+  background-color: #fffaf8;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 224, 236, 0.45), transparent 48%),
+    radial-gradient(circle at 86% 88%, rgba(246, 224, 198, 0.36), transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(132, 86, 110, 0.018) 0px,
+      rgba(132, 86, 110, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+/* 3D envelope perspective & smooth natural opening motion */
+.envelope-scene {
+  perspective: 1200px;
+}
+
+.envelope-float {
+  animation: envelopeFloat 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.7deg);
+  }
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.envelope-flap-open {
+  transform: perspective(1200px) rotateX(-172deg);
+}
+
+.envelope-card-peek {
+  transition:
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease;
+}
+
+.whisper-fade {
+  animation: whisperBreathe 3.6s ease-in-out infinite;
+}
+
+@keyframes whisperBreathe {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.letter-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(186, 132, 158, 0.35) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.letter-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(186, 132, 158, 0.35);
+  border-radius: 9999px;
+}
+
+/* Soft champagne-pink glow wash & gentle rising edge sparkles at end of letter */
+@keyframes champagneWash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.letter-champagne-wash {
+  animation: champagneWash 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letterEdgeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(1.1);
+  }
+}
+
+.letter-edge-spark {
+  animation: letterEdgeRise 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes farewellStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.farewell-star-twinkle {
+  animation: farewellStarTwinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes studioModalEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.studio-modal-enter {
+  animation: studioModalEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes studioFloatSlow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-5px);
+  }
+}
+
+.studio-float-slow {
+  animation: studioFloatSlow 3.8s ease-in-out infinite;
+}
+
+@keyframes ornamentPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  65% {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.ornament-pop {
+  animation: ornamentPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes studioSparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.38);
+  }
+}
+
+.studio-sparkle-pop {
+  animation: studioSparklePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes treeBulbGentle {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tree-bulb-gentle {
+  animation: treeBulbGentle 2.8s ease-in-out infinite;
+}
+
+.tree-bulb-showcase {
+  animation: treeBulbGentle 1.15s ease-in-out infinite;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes giftBoxFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.gift-box-float {
+  animation: giftBoxFloat 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes giftBowShimmer {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.14);
+  }
+}
+
+.gift-bow-shimmer {
+  animation: giftBowShimmer 2.9s ease-in-out infinite;
+}
+
+@keyframes portraitRevealBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.portrait-reveal-bloom {
+  animation: portraitRevealBloom 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes passwordShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px);
+  }
+  38% {
+    transform: translateX(7px);
+  }
+  58% {
+    transform: translateX(-5px);
+  }
+  78% {
+    transform: translateX(4px);
+  }
+}
+
+.password-shake {
+  animation: passwordShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-float,
+  .whisper-fade,
+  .letter-edge-spark,
+  .farewell-star-twinkle,
+  .studio-modal-enter,
+  .studio-float-slow,
+  .ornament-pop,
+  .studio-sparkle-pop,
+  .tree-bulb-gentle,
+  .tree-bulb-showcase,
+  .gift-box-float,
+  .gift-bow-shimmer,
+  .portrait-reveal-bloom,
+  .password-shake {
+    animation: none;
+  }
+
+  .envelope-flap,
+  .envelope-card-peek {
+    transition-duration: 0.25s;
+  }
+}
