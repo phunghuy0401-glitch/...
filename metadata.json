@@ -1,8 +1,0 @@
-{
-  "name": "Pink Dream — A Little World of Magic",
-  "description": "Dành riêng cho cậu, cô gái của tớ 💗.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
